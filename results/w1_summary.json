@@ -1,0 +1,193 @@
+{
+  "op_taper": "uniform",
+  "sll_healthy": -13.427,
+  "sll_3faults": -11.306,
+  "degradation": [
+    {
+      "taper": "uniform",
+      "n_dead": 0,
+      "pct": 0.0,
+      "sll_mean": -13.43,
+      "sll_worst10": -13.43,
+      "gain_mean": 0.0
+    },
+    {
+      "taper": "uniform",
+      "n_dead": 1,
+      "pct": 1.6,
+      "sll_mean": -13.17,
+      "sll_worst10": -12.79,
+      "gain_mean": -0.14
+    },
+    {
+      "taper": "uniform",
+      "n_dead": 2,
+      "pct": 3.1,
+      "sll_mean": -13.04,
+      "sll_worst10": -12.19,
+      "gain_mean": -0.28
+    },
+    {
+      "taper": "uniform",
+      "n_dead": 3,
+      "pct": 4.7,
+      "sll_mean": -12.93,
+      "sll_worst10": -12.07,
+      "gain_mean": -0.42
+    },
+    {
+      "taper": "uniform",
+      "n_dead": 4,
+      "pct": 6.2,
+      "sll_mean": -12.9,
+      "sll_worst10": -12.14,
+      "gain_mean": -0.56
+    },
+    {
+      "taper": "uniform",
+      "n_dead": 5,
+      "pct": 7.8,
+      "sll_mean": -12.93,
+      "sll_worst10": -11.81,
+      "gain_mean": -0.71
+    },
+    {
+      "taper": "uniform",
+      "n_dead": 6,
+      "pct": 9.4,
+      "sll_mean": -12.65,
+      "sll_worst10": -11.62,
+      "gain_mean": -0.86
+    }
+  ],
+  "by_taper": {
+    "uniform": {
+      "sll_healthy": -13.427,
+      "sll_3faults": -11.306,
+      "gain_3faults": -0.488,
+      "first_null_u": 0.25,
+      "degradation": [
+        {
+          "taper": "uniform",
+          "n_dead": 0,
+          "pct": 0.0,
+          "sll_mean": -13.43,
+          "sll_worst10": -13.43,
+          "gain_mean": 0.0
+        },
+        {
+          "taper": "uniform",
+          "n_dead": 1,
+          "pct": 1.6,
+          "sll_mean": -13.17,
+          "sll_worst10": -12.79,
+          "gain_mean": -0.14
+        },
+        {
+          "taper": "uniform",
+          "n_dead": 2,
+          "pct": 3.1,
+          "sll_mean": -13.04,
+          "sll_worst10": -12.19,
+          "gain_mean": -0.28
+        },
+        {
+          "taper": "uniform",
+          "n_dead": 3,
+          "pct": 4.7,
+          "sll_mean": -12.93,
+          "sll_worst10": -12.07,
+          "gain_mean": -0.42
+        },
+        {
+          "taper": "uniform",
+          "n_dead": 4,
+          "pct": 6.2,
+          "sll_mean": -12.9,
+          "sll_worst10": -12.14,
+          "gain_mean": -0.56
+        },
+        {
+          "taper": "uniform",
+          "n_dead": 5,
+          "pct": 7.8,
+          "sll_mean": -12.93,
+          "sll_worst10": -11.81,
+          "gain_mean": -0.71
+        },
+        {
+          "taper": "uniform",
+          "n_dead": 6,
+          "pct": 9.4,
+          "sll_mean": -12.65,
+          "sll_worst10": -11.62,
+          "gain_mean": -0.86
+        }
+      ]
+    },
+    "taylor": {
+      "sll_healthy": -30.345,
+      "sll_3faults": -17.589,
+      "gain_3faults": -0.978,
+      "first_null_u": 0.3733,
+      "degradation": [
+        {
+          "taper": "taylor",
+          "n_dead": 0,
+          "pct": 0.0,
+          "sll_mean": -30.35,
+          "sll_worst10": -30.35,
+          "gain_mean": -0.0
+        },
+        {
+          "taper": "taylor",
+          "n_dead": 1,
+          "pct": 1.6,
+          "sll_mean": -27.73,
+          "sll_worst10": -25.02,
+          "gain_mean": -0.14
+        },
+        {
+          "taper": "taylor",
+          "n_dead": 2,
+          "pct": 3.1,
+          "sll_mean": -26.08,
+          "sll_worst10": -23.55,
+          "gain_mean": -0.29
+        },
+        {
+          "taper": "taylor",
+          "n_dead": 3,
+          "pct": 4.7,
+          "sll_mean": -25.37,
+          "sll_worst10": -22.41,
+          "gain_mean": -0.42
+        },
+        {
+          "taper": "taylor",
+          "n_dead": 4,
+          "pct": 6.2,
+          "sll_mean": -24.21,
+          "sll_worst10": -20.87,
+          "gain_mean": -0.58
+        },
+        {
+          "taper": "taylor",
+          "n_dead": 5,
+          "pct": 7.8,
+          "sll_mean": -23.39,
+          "sll_worst10": -20.62,
+          "gain_mean": -0.7
+        },
+        {
+          "taper": "taylor",
+          "n_dead": 6,
+          "pct": 9.4,
+          "sll_mean": -22.95,
+          "sll_worst10": -20.14,
+          "gain_mean": -0.82
+        }
+      ]
+    }
+  }
+}

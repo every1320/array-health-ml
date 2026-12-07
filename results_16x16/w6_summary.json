@@ -1,0 +1,133 @@
+{
+  "snr": [
+    {
+      "snr_db": 25,
+      "precision": 0.1012,
+      "recall": 0.0087,
+      "f1": 0.016,
+      "exact": 0.076
+    },
+    {
+      "snr_db": 30,
+      "precision": 0.2608,
+      "recall": 0.0581,
+      "f1": 0.095,
+      "exact": 0.058
+    },
+    {
+      "snr_db": 35,
+      "precision": 0.5803,
+      "recall": 0.4141,
+      "f1": 0.4833,
+      "exact": 0.04
+    },
+    {
+      "snr_db": 40,
+      "precision": 0.8842,
+      "recall": 0.7156,
+      "f1": 0.791,
+      "exact": 0.352
+    },
+    {
+      "snr_db": 45,
+      "precision": 0.977,
+      "recall": 0.6409,
+      "f1": 0.774,
+      "exact": 0.254
+    },
+    {
+      "snr_db": 50,
+      "precision": 0.9969,
+      "recall": 0.4959,
+      "f1": 0.6623,
+      "exact": 0.17
+    }
+  ],
+  "out_of_range": [
+    {
+      "n_faults": 2,
+      "in_training": true,
+      "precision": 0.8955,
+      "recall": 0.7567,
+      "f1": 0.8202,
+      "exact": 0.4567
+    },
+    {
+      "n_faults": 4,
+      "in_training": true,
+      "precision": 0.8907,
+      "recall": 0.7608,
+      "f1": 0.8207,
+      "exact": 0.18
+    },
+    {
+      "n_faults": 6,
+      "in_training": true,
+      "precision": 0.8911,
+      "recall": 0.7044,
+      "f1": 0.7868,
+      "exact": 0.0633
+    },
+    {
+      "n_faults": 8,
+      "in_training": true,
+      "precision": 0.8839,
+      "recall": 0.6917,
+      "f1": 0.7761,
+      "exact": 0.0167
+    },
+    {
+      "n_faults": 10,
+      "in_training": false,
+      "precision": 0.8992,
+      "recall": 0.639,
+      "f1": 0.7471,
+      "exact": 0.0067
+    },
+    {
+      "n_faults": 12,
+      "in_training": false,
+      "precision": 0.9072,
+      "recall": 0.595,
+      "f1": 0.7187,
+      "exact": 0.0
+    },
+    {
+      "n_faults": 14,
+      "in_training": false,
+      "precision": 0.9196,
+      "recall": 0.5476,
+      "f1": 0.6865,
+      "exact": 0.0
+    }
+  ],
+  "compensation": [
+    {
+      "method": "no action",
+      "sll_ai": -28.51,
+      "gain_ai": -0.15
+    },
+    {
+      "method": "mu=0.3",
+      "sll_ai": -31.34,
+      "gain_ai": -1.72,
+      "sll_perfect": -31.66,
+      "gain_perfect": -1.71
+    },
+    {
+      "method": "mu=1",
+      "sll_ai": -29.92,
+      "gain_ai": -0.91,
+      "sll_perfect": -30.1,
+      "gain_perfect": -0.9
+    },
+    {
+      "method": "mu=3",
+      "sll_ai": -29.06,
+      "gain_ai": -0.44,
+      "sll_perfect": -29.2,
+      "gain_perfect": -0.43
+    }
+  ],
+  "compensation_taper": "taylor"
+}

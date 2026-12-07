@@ -1,0 +1,45 @@
+{
+  "n_eval": 150,
+  "results": {
+    "backproj_complex_K1": {
+      "precision": 0.9039,
+      "recall": 0.7645,
+      "f1": 0.8284,
+      "exact": 0.3333,
+      "param": 1.0,
+      "n_meas": 549,
+      "needs_phase": true,
+      "ms_per_array": 9.905
+    },
+    "greedy_K1": {
+      "precision": 0.2234,
+      "recall": 0.2371,
+      "f1": 0.2301,
+      "exact": 0.0,
+      "param": 0.03,
+      "n_meas": 549,
+      "needs_phase": false,
+      "ms_per_array": 1004.5
+    },
+    "greedy_K2": {
+      "precision": 0.8045,
+      "recall": 0.6484,
+      "f1": 0.7181,
+      "exact": 0.1467,
+      "param": 0.03,
+      "n_meas": 1098,
+      "needs_phase": false,
+      "ms_per_array": 1560.6
+    },
+    "greedy_K3": {
+      "precision": 0.936,
+      "recall": 0.728,
+      "f1": 0.819,
+      "exact": 0.2667,
+      "param": 0.03,
+      "n_meas": 1647,
+      "needs_phase": false,
+      "ms_per_array": 2252.6
+    }
+  }
+}

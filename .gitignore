@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+data/*.npz
+data_16x16/
+models/
+models_16x16/
+results*/w3_greedy_pred.npz
+results*/w5_estimates.npz
+expected_results/

@@ -1,0 +1,93 @@
+{
+  "array": "16x16",
+  "op_taper": "uniform",
+  "spec_sll_db": {
+    "uniform": -11.0,
+    "taylor": -25.0
+  },
+  "spec_gain_db": -1.0,
+  "confidence": 0.9,
+  "trials": 300,
+  "allowed": [
+    {
+      "taper": "uniform",
+      "fault_type": "dead only",
+      "steer_deg": 0,
+      "allowed_faults": 26,
+      "allowed_pct": 10.2,
+      "limited_by": "gain"
+    },
+    {
+      "taper": "uniform",
+      "fault_type": "dead only",
+      "steer_deg": 30,
+      "allowed_faults": 26,
+      "allowed_pct": 10.2,
+      "limited_by": "gain"
+    },
+    {
+      "taper": "uniform",
+      "fault_type": "mixed",
+      "steer_deg": 0,
+      "allowed_faults": 26,
+      "allowed_pct": 10.2,
+      "limited_by": "gain"
+    },
+    {
+      "taper": "uniform",
+      "fault_type": "mixed",
+      "steer_deg": 30,
+      "allowed_faults": 26,
+      "allowed_pct": 10.2,
+      "limited_by": "gain"
+    },
+    {
+      "taper": "uniform",
+      "fault_type": "dead, no mfg error",
+      "steer_deg": 0,
+      "allowed_faults": 26,
+      "allowed_pct": 10.2,
+      "limited_by": "gain"
+    },
+    {
+      "taper": "taylor",
+      "fault_type": "dead only",
+      "steer_deg": 0,
+      "allowed_faults": 8,
+      "allowed_pct": 3.1,
+      "limited_by": "SLL"
+    },
+    {
+      "taper": "taylor",
+      "fault_type": "dead only",
+      "steer_deg": 30,
+      "allowed_faults": 4,
+      "allowed_pct": 1.6,
+      "limited_by": "SLL"
+    },
+    {
+      "taper": "taylor",
+      "fault_type": "mixed",
+      "steer_deg": 0,
+      "allowed_faults": 6,
+      "allowed_pct": 2.3,
+      "limited_by": "SLL"
+    },
+    {
+      "taper": "taylor",
+      "fault_type": "mixed",
+      "steer_deg": 30,
+      "allowed_faults": 2,
+      "allowed_pct": 0.8,
+      "limited_by": "SLL"
+    },
+    {
+      "taper": "taylor",
+      "fault_type": "dead, no mfg error",
+      "steer_deg": 0,
+      "allowed_faults": 10,
+      "allowed_pct": 3.9,
+      "limited_by": "SLL"
+    }
+  ]
+}

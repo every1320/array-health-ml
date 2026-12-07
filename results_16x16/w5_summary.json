@@ -1,0 +1,229 @@
+{
+  "calibration": [
+    {
+      "sigma": 20,
+      "method": "REV P=4",
+      "snr_db": 40,
+      "n_meas": 1024,
+      "rms_deg": 72.63,
+      "fail_rate": 1.0
+    },
+    {
+      "sigma": 20,
+      "method": "REV P=4",
+      "snr_db": 50,
+      "n_meas": 1024,
+      "rms_deg": 25.93,
+      "fail_rate": 1.0
+    },
+    {
+      "sigma": 20,
+      "method": "REV P=8",
+      "snr_db": 40,
+      "n_meas": 2048,
+      "rms_deg": 60.34,
+      "fail_rate": 1.0
+    },
+    {
+      "sigma": 20,
+      "method": "REV P=8",
+      "snr_db": 50,
+      "n_meas": 2048,
+      "rms_deg": 17.22,
+      "fail_rate": 1.0
+    },
+    {
+      "sigma": 20,
+      "method": "REV P=16",
+      "snr_db": 40,
+      "n_meas": 4096,
+      "rms_deg": 45.29,
+      "fail_rate": 1.0
+    },
+    {
+      "sigma": 20,
+      "method": "REV P=16",
+      "snr_db": 50,
+      "n_meas": 4096,
+      "rms_deg": 11.8,
+      "fail_rate": 1.0
+    },
+    {
+      "sigma": 20,
+      "method": "AI (MLP) K=2",
+      "snr_db": 40,
+      "n_meas": 1098,
+      "rms_deg": 12.83,
+      "fail_rate": 1.0,
+      "ms_per_array": null
+    },
+    {
+      "sigma": 20,
+      "method": "Physics GN K=2",
+      "snr_db": 40,
+      "n_meas": 1098,
+      "rms_deg": 17.52,
+      "fail_rate": 1.0,
+      "ms_per_array": 16540.4
+    },
+    {
+      "sigma": 20,
+      "method": "Hybrid AI->GN K=2",
+      "snr_db": 40,
+      "n_meas": 1098,
+      "rms_deg": 16.21,
+      "fail_rate": 1.0,
+      "ms_per_array": 15223.9
+    },
+    {
+      "sigma": 20,
+      "method": "AI (MLP) K=4",
+      "snr_db": 40,
+      "n_meas": 2196,
+      "rms_deg": 9.08,
+      "fail_rate": 0.05,
+      "ms_per_array": null
+    },
+    {
+      "sigma": 20,
+      "method": "Physics GN K=4",
+      "snr_db": 40,
+      "n_meas": 2196,
+      "rms_deg": 6.93,
+      "fail_rate": 0.0,
+      "ms_per_array": 24170.0
+    },
+    {
+      "sigma": 20,
+      "method": "Hybrid AI->GN K=4",
+      "snr_db": 40,
+      "n_meas": 2196,
+      "rms_deg": 6.91,
+      "fail_rate": 0.0,
+      "ms_per_array": 24156.8
+    },
+    {
+      "sigma": 45,
+      "method": "AI (MLP) K=2",
+      "snr_db": 40,
+      "n_meas": 1098,
+      "rms_deg": 33.08,
+      "fail_rate": 1.0
+    },
+    {
+      "sigma": 45,
+      "method": "Physics GN K=2",
+      "snr_db": 40,
+      "n_meas": 1098,
+      "rms_deg": 28.35,
+      "fail_rate": 1.0
+    },
+    {
+      "sigma": 45,
+      "method": "Hybrid AI->GN K=2",
+      "snr_db": 40,
+      "n_meas": 1098,
+      "rms_deg": 17.69,
+      "fail_rate": 1.0
+    }
+  ],
+  "op_taper": "uniform",
+  "sll_after_cal": [
+    {
+      "method": "No calibration",
+      "sll_mean": -12.55,
+      "sll_worst10": -11.98,
+      "gain_mean": -0.5
+    },
+    {
+      "method": "REV P=8",
+      "sll_mean": -10.8,
+      "sll_worst10": -9.09,
+      "gain_mean": -4.38
+    },
+    {
+      "method": "AI (MLP)",
+      "sll_mean": -13.04,
+      "sll_worst10": -12.83,
+      "gain_mean": -0.09
+    },
+    {
+      "method": "Physics GN",
+      "sll_mean": -13.12,
+      "sll_worst10": -13.0,
+      "gain_mean": -0.04
+    },
+    {
+      "method": "Hybrid AI->GN",
+      "sll_mean": -13.12,
+      "sll_worst10": -12.99,
+      "gain_mean": -0.04
+    }
+  ],
+  "sll_after_cal_by_taper": {
+    "uniform": [
+      {
+        "method": "No calibration",
+        "sll_mean": -12.55,
+        "sll_worst10": -11.98,
+        "gain_mean": -0.5
+      },
+      {
+        "method": "REV P=8",
+        "sll_mean": -10.8,
+        "sll_worst10": -9.09,
+        "gain_mean": -4.38
+      },
+      {
+        "method": "AI (MLP)",
+        "sll_mean": -13.04,
+        "sll_worst10": -12.83,
+        "gain_mean": -0.09
+      },
+      {
+        "method": "Physics GN",
+        "sll_mean": -13.12,
+        "sll_worst10": -13.0,
+        "gain_mean": -0.04
+      },
+      {
+        "method": "Hybrid AI->GN",
+        "sll_mean": -13.12,
+        "sll_worst10": -12.99,
+        "gain_mean": -0.04
+      }
+    ],
+    "taylor": [
+      {
+        "method": "No calibration",
+        "sll_mean": -23.51,
+        "sll_worst10": -21.95,
+        "gain_mean": -0.5
+      },
+      {
+        "method": "REV P=8",
+        "sll_mean": -13.24,
+        "sll_worst10": -11.52,
+        "gain_mean": -4.37
+      },
+      {
+        "method": "AI (MLP)",
+        "sll_mean": -27.52,
+        "sll_worst10": -26.68,
+        "gain_mean": -0.09
+      },
+      {
+        "method": "Physics GN",
+        "sll_mean": -28.19,
+        "sll_worst10": -27.31,
+        "gain_mean": -0.05
+      },
+      {
+        "method": "Hybrid AI->GN",
+        "sll_mean": -28.31,
+        "sll_worst10": -27.55,
+        "gain_mean": -0.05
+      }
+    ]
+  }
+}

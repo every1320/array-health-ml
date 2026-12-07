@@ -1,0 +1,9 @@
+method,n_meas,phase,precision,recall,f1,exact,ms_per_array
+"Back-projection (complex, needs phase)",138,True,0.8643,0.9602,0.9097,0.708,0.095
+Greedy model search K=1,138,False,0.3792,0.4283,0.4023,0.148,41.2
+Greedy model search K=2,276,False,0.9021,0.9204,0.9112,0.67,96.2
+Greedy model search K=3,414,False,0.945,0.9537,0.9494,0.79,127.4
+Neural net K=1,138,False,0.4795,0.346,0.4019,0.23,0.003
+Neural net K=2,276,False,0.9559,0.8631,0.9071,0.676,0.003
+Neural net K=3,414,False,0.9894,0.9454,0.9669,0.866,0.004
+Neural net K=3 + physics features,414,False,0.9816,0.938,0.9593,0.842,0.015

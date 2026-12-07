@@ -1,0 +1,11 @@
+taper,method,sll_mean,sll_worst10,gain_mean
+uniform,No calibration,-12.55,-11.98,-0.5
+uniform,REV P=8,-10.8,-9.09,-4.38
+uniform,AI (MLP),-13.04,-12.83,-0.09
+uniform,Physics GN,-13.12,-13.0,-0.04
+uniform,Hybrid AI->GN,-13.12,-12.99,-0.04
+taylor,No calibration,-23.51,-21.95,-0.5
+taylor,REV P=8,-13.24,-11.52,-4.37
+taylor,AI (MLP),-27.52,-26.68,-0.09
+taylor,Physics GN,-28.19,-27.31,-0.05
+taylor,Hybrid AI->GN,-28.31,-27.55,-0.05
