@@ -83,7 +83,6 @@ def rev_calibration(w_true, a_bore, rng, ref_peak, n_steps=8, snr_db=C.SNR_DB):
     Step element n's phase through Δ_p (p=0..n_steps-1) and measure broadside power |E|² (N*n_steps measurements in total).
     Returns: relative phase estimate per element [rad] (N,), relative amplitude (N,)
     """
-    N = w_true.size
     delta = quantize_phase(np.arange(n_steps) * 2 * np.pi / n_steps)        # (P,)
     E0 = a_bore @ w_true
     contrib = a_bore * w_true                                              # (N,)

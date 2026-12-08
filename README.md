@@ -91,7 +91,7 @@ On a laptop CPU the full 8x8 run takes about 15–30 minutes and 16x16 a few hou
 Neural-network training is not bit-for-bit deterministic across machines and library versions, so a rerun can differ from
 the saved results by about one percentage point (for example 23.0% vs 23.6% without phase diversity); the conclusions do not change.
 
-## Scope and confidentiality
+## Scope and data sources
 Only a frequency-independent (λ-normalized) textbook model and methods from public literature are used. No employer designs, data or equipment were used.
 
 ## Division of work (how AI was used)
