@@ -8,7 +8,6 @@ For each 'state' a different code is loaded into the phase shifters and the same
 """
 import numpy as np
 import config as C
-from array_model import steering_matrix
 
 
 def reference_peak(A_bore, taper):
