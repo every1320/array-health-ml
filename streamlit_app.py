@@ -116,19 +116,22 @@ with tab_diag:
     show(c2, element_grid(prob, marks, "Neural net: fault probability (✓ found, FA false alarm)",
                                  "Reds", 0, 1, "P(fault)"))
 
-    st.markdown("**Compare with the conventional model-based search** (tries every element x every fault type "
-                "against the physics model; same measurements)")
-    if st.button("Run model-based search on this array"):
+    st.markdown("**Compare with physics-only methods on the same measurements**: a model-based search (tries every "
+                "element x every fault type) and robust least squares (estimates all element weights, then thresholds)")
+    if st.button("Run the physics-only methods on this array"):
         with st.spinner("Searching..."):
             g, t_g = core.greedy(env, arr)
-        gs = core.scores(g, truth)
+            r, t_r = core.robust_ls(env, arr)
+        gs, rs = core.scores(g, truth), core.scores(r, truth)
         st.dataframe(pd.DataFrame([
             dict(method="Neural network (AI)", found=sc["found"], missed=sc["missed"], false_alarms=sc["false_alarm"],
                  exact="yes" if sc["exact"] else "no", time_ms=round(1000 * t_ai, 2)),
             dict(method="Model-based search", found=gs["found"], missed=gs["missed"], false_alarms=gs["false_alarm"],
-                 exact="yes" if gs["exact"] else "no", time_ms=round(1000 * t_g, 1))]), hide_index=True, width="stretch")
-        st.caption(f"Speed-up on this array: about {t_g / max(t_ai, 1e-6):,.0f}x. On 2,000 test arrays the network "
-                   f"reaches {100 * info['test_metrics']['exact']:.1f} % exact match (search: 79.0 % on 500 arrays).")
+                 exact="yes" if gs["exact"] else "no", time_ms=round(1000 * t_g, 1)),
+            dict(method="Robust least squares", found=rs["found"], missed=rs["missed"], false_alarms=rs["false_alarm"],
+                 exact="yes" if rs["exact"] else "no", time_ms=round(1000 * t_r, 1))]), hide_index=True, width="stretch")
+        st.caption("Exact match on the 500 arrays of the study: network 86.6 %, search 79.0 %, robust least squares 91.8 %. "
+                   "The network is the fastest method, not the most accurate one.")
 
     st.markdown("**What the network sees:** state-0 amplitude pattern on the measurement grid")
     X = arr["X"].reshape(core.K, env.M)[0]
@@ -213,10 +216,13 @@ with tab_res:
     res, fig_dir = os.path.join(ROOT, "results" + sfx), os.path.join(ROOT, "figures" + sfx)
     w4 = json.load(open(os.path.join(res, "w4_summary.json")))
     w3 = json.load(open(os.path.join(res, "w3_summary.json")))
+    rl = json.load(open(os.path.join(res, "w8_summary.json")))["diagnosis"]["robust_ls_K3"]
     ai, gr = w4["results"]["ml_K3"], w3["results"]["greedy_K3"]
-    m1, m2, m3 = st.columns(3)
+    m1, m2, m3, m4 = st.columns(4)
     m1.metric("AI exact match (K=3)", f"{100 * ai['exact']:.1f} %", f"search {100 * gr['exact']:.1f} %")
     m2.metric("AI time per array", f"{ai['ms_per_array']:.3f} ms", f"search {gr['ms_per_array']:.0f} ms",
+              delta_color="off")
+    m4.metric("Robust least squares (no AI)", f"{100 * rl['exact']:.1f} %", f"{rl['ms_per_array']:.0f} ms per array",
               delta_color="off")
     if "ml_K3_phys" in w4["results"]:
         m3.metric("AI + physics features", f"{100 * w4['results']['ml_K3_phys']['exact']:.1f} %")
@@ -245,7 +251,8 @@ to a fault probability per element, trained on {info['n_train']:,} simulated arr
 precision {info['test_metrics']['precision']:.3f}, recall {info['test_metrics']['recall']:.3f},
 exact match {100 * info['test_metrics']['exact']:.1f} %.
 
-**Honest limits.** Accuracy drops sharply at SNR ≤ 30 dB and with more faults than seen in training; on a 16x16 array
+**Honest limits.** A physics-only robust least-squares fit is more accurate (91.8 % vs 86.6 % on the same 500 arrays);
+the network's advantage is speed. Accuracy drops sharply at SNR ≤ 30 dB and with more faults than seen in training; on a 16x16 array
 a single element's signature (-48 dB) is below the noise and exact match falls to about 30 %.
 
 Code and full study: [github.com/every1320/array-health-ml](https://github.com/every1320/array-health-ml)

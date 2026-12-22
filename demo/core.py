@@ -21,11 +21,12 @@ from array_model import (steering_matrix, fine_uv, main_lobe_box, steer_phase, q
                          element_positions, operating_tapers)
 from impairments import sample_errors, sample_faults, build_weights  # noqa: E402
 from measure import measure_fields, add_noise, reference_peak  # noqa: E402
-from baselines import greedy_diagnosis  # noqa: E402
+from baselines import greedy_diagnosis, robust_ls_weights, weights_to_faults  # noqa: E402
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 K = 3                      # phase-diversity states used by the diagnosis (as in s04)
 GREEDY_TAU = 0.1           # tuned value of the model-based search (results/w3_summary.json)
+ROBUST_THR = (0.7, 35)     # amplitude / phase [deg] thresholds of the robust least squares (results/w8_summary.json)
 FAULT_CODES = {"ok": 0, "dead": 1, "weak": 2, "stuck": 3}
 FAULT_MIX = {"mixed (dead 60 / weak 20 / stuck 20 %)": C.FAULT_TYPES, "dead only": {"dead": 1.0},
              "weak only (-6 dB)": {"weak": 1.0}, "stuck phase only": {"stuck": 1.0}}
@@ -89,6 +90,12 @@ def greedy(env, arr):
     pred = greedy_diagnosis(arr["X"], env.A, env.codes[:K], env.t_meas, env.ref, tau=GREEDY_TAU,
                             max_steps=max(6, int((arr["ftype"] > 0).sum()) + 2))
     return pred, time.perf_counter() - t0
+
+
+def robust_ls(env, arr):
+    t0 = time.perf_counter()
+    w = robust_ls_weights(arr["X"].astype(float), env.A, env.codes[:K], env.t_meas, env.ref)
+    return weights_to_faults(w, *ROBUST_THR)[0], time.perf_counter() - t0
 
 
 def scores(pred, truth):

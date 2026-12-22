@@ -12,3 +12,4 @@
 - Limits: exact match 25.9% at SNR 30 dB, 15.0% with 8 unseen faults (recall 81.5%)
 - Fault tolerance (uniform, SLL ≤ -11.0 dB & gain ≥ -1.0 dB, 90% of arrays): dead/broadside 6 (9.4%), gain-limited / mixed/30° steer 0 (0.0%), SLL-limited
 - Fault tolerance (Taylor -30 dB, SLL ≤ -25.0 dB & gain ≥ -1.0 dB, 90% of arrays): dead/broadside 0 (0.0%), SLL-limited / mixed/30° steer none, SLL-limited
+- Stronger physics-only baselines (s08): robust least squares, same data and no training, exact match 91.8% in 7.4 ms per array (AI 86.6%); hard calibration case, physics model with 7 starting points: failures 2.3%

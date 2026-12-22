@@ -8,6 +8,8 @@ baselines.py - conventional methods that the AI is compared against
 3) rev_calibration          : REV (Rotating Element Electric-field Vector) calibration
                                [Mano & Katagi, 1982] rotate one element's phase at a time and measure broadside power
 4) gauss_newton_calibration : amplitude-only measurement + physics-model nonlinear least squares (joint phase/amplitude estimate)
+                               (multistart_calibration: the same from several starting points)
+5) robust_ls_weights        : amplitude-only diagnosis - all element weights by robust least squares, then a threshold (s08)
 """
 import numpy as np
 from scipy.optimize import least_squares
@@ -107,7 +109,7 @@ def rev_calibration(w_true, a_bore, rng, ref_peak, n_steps=8, snr_db=C.SNR_DB):
 # ------------------------------------------------------------------
 # 4) Amplitude-only measurement + physics-model nonlinear least squares (Gauss-Newton family)
 # ------------------------------------------------------------------
-def gauss_newton_calibration(y, A, codes, taper, ref_peak, init_phase=None, max_nfev=100):
+def gauss_newton_calibration(y, A, codes, taper, ref_peak, init_phase=None, max_nfev=100, return_cost=False):
     """y: (K*M,) amplitude measurement.  Unknowns: per-element phase error φ_n and log-amplitude error α_n (2N total).
     Returns: φ estimate [rad] (N,), before removing the mean"""
     K = codes.shape[0]
@@ -130,7 +132,7 @@ def gauss_newton_calibration(y, A, codes, taper, ref_peak, init_phase=None, max_
         return (mag - y).ravel(), np.hstack([J_ph, J_am])
 
     sol = least_squares(lambda x: fun_jac(x)[0], x0, jac=lambda x: fun_jac(x)[1], method="lm", max_nfev=max_nfev)
-    return sol.x[:N]
+    return (sol.x[:N], sol.cost) if return_cost else sol.x[:N]
 
 
 def wrap_deg(x):
@@ -143,3 +145,57 @@ def phase_rms_deg(est_rad, true_rad):
     d = d - np.angle(np.mean(np.exp(1j * d), axis=1, keepdims=True))
     d = np.angle(np.exp(1j * d))
     return np.rad2deg(np.sqrt(np.mean(d**2, axis=1)))
+
+
+# ------------------------------------------------------------------
+# 5) Amplitude-only diagnosis by robust least squares (stronger physics baseline)
+# ------------------------------------------------------------------
+def robust_ls_weights(y, A, codes, taper, ref_peak, snr_db=C.SNR_DB, n_iter=12, c=3.0):
+    """Estimate every complex element weight from amplitude data only.
+
+    Gauss-Newton on |E| with a prior that says 'healthy elements deviate only by the manufacturing spread'.
+    The prior is re-weighted at each step (Cauchy-type, scale c sigma), so a few elements may deviate a lot: those are
+    the faults. No training data; needs only the array model and the spread / noise levels.
+    y: (K*M,).  Returns (N,) complex weights relative to the design weights.
+    """
+    K, N = codes.shape[0], A.shape[1]
+    F = ((A / ref_peak)[None] * (taper * np.exp(1j * quantize_phase(codes)))[:, None, :]).reshape(K * A.shape[0], N)
+    sa, sp = np.log(10) / 20 * C.AMP_ERR_DB, np.deg2rad(C.PHASE_ERR_DIAG_DEG)
+    sn = 10 ** (-snr_db / 20) / np.sqrt(2)
+    w = np.ones(N, complex)
+    pa, pp = np.full(N, 1 / sa**2), np.full(N, 1 / sp**2)
+    for _ in range(n_iter):
+        E = F @ w
+        mag = np.maximum(np.abs(E), 1e-9)
+        s = (np.conj(E) / mag)[:, None] * F
+        J = np.hstack([s.real, -s.imag]) / sn
+        x, P = np.concatenate([w.real - 1, w.imag]), np.concatenate([pa, pp])
+        dx = np.linalg.solve(J.T @ J + np.diag(P), J.T @ ((y - mag) / sn) - P * x)
+        dx *= min(1.0, 1.05 / (np.abs(dx).max() + 1e-9))              # step limit
+        w = w + dx[:N] + 1j * dx[N:]
+        d2 = ((w.real - 1) / sa) ** 2 + (w.imag / sp) ** 2
+        f = 1 / np.maximum(1.0, d2 / c**2)
+        pa, pp = f / sa**2, f / sp**2
+    return w
+
+
+def weights_to_faults(W, amp_thr, ph_thr_deg):
+    """(B,N) complex relative weights -> (B,N) 0/1 decision (common phase removed)."""
+    W = np.atleast_2d(W)
+    W = W * np.exp(-1j * np.angle(np.median(W.real, 1) + 1j * np.median(W.imag, 1)))[:, None]
+    return ((np.abs(W) < amp_thr) | (np.abs(np.angle(W, deg=True)) > ph_thr_deg)).astype(np.int8)
+
+
+def multistart_calibration(y, A, codes, taper, ref_peak, sigma_deg, rng, n_starts=8, max_nfev=100):
+    """gauss_newton_calibration from several starting points (first zero, then random with the expected spread);
+    the start with the smallest measurement residual wins. Returns (n_starts, N): the choice after 1, 2, ... starts."""
+    N = A.shape[1]
+    F = ((A / ref_peak)[None] * (taper * np.exp(1j * quantize_phase(codes)))[:, None, :]).reshape(-1, N)
+    best, best_cost, out = None, np.inf, []
+    for s in range(n_starts):
+        x0 = np.zeros(N) if s == 0 else np.deg2rad(rng.normal(0, sigma_deg, N))
+        p = gauss_newton_calibration(y, A, codes, taper, ref_peak, init_phase=x0, max_nfev=max_nfev, return_cost=True)
+        if p[1] < best_cost:
+            best, best_cost = p
+        out.append(best)
+    return np.array(out)
